@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name }} | Enterprise ATT&CK{% endblock %}
+
+{% block content %}
+  <a href="{% url 'attack-matrix' %}">Back to Enterprise ATT&CK Matrix</a>
+  <h1>{{ item.name }}</h1>
+
+  <p>ATT&CK ID: {{ attack_id|default:item.stix_id }}</p>
+  <p>{{ item.description }}</p>
+
+  {% if tactics %}
+    <h2>Tactics</h2>
+    <ul>{% for tactic in tactics %}<li>{{ tactic }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  {% if platforms %}
+    <h2>Platforms</h2>
+    <ul>{% for platform in platforms %}<li>{{ platform }}</li>{% endfor %}</ul>
+  {% endif %}
+{% endblock %}

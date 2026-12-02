@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name }} | CAPEC{% endblock %}
+
+{% block content %}
+  <a href="{% url 'capec-list' %}">Back to CAPEC</a>
+  <h1>{{ item.name }}</h1>
+  <p>{{ item.description }}</p>
+  <p>STIX ID: {{ item.stix_id }}</p>
+
+  {% if capec_url %}
+    <p><a href="{{ capec_url }}" target="_blank" rel="noopener noreferrer">
+      View on the CAPEC website
+    </a></p>
+  {% endif %}
+{% endblock %}

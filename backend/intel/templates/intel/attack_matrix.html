@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Enterprise ATT&CK Matrix | CTI Knowledge Base{% endblock %}
+
+{% block content %}
+  <h1>Enterprise ATT&CK Matrix</h1>
+
+  <div class="matrix-scroll">
+    <table>
+      <thead>
+        <tr>
+          {% for tactic in tactics %}
+            <th>{{ tactic.name }}</th>
+          {% empty %}
+            <th>No ATT&CK tactics found</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          {% for tactic in tactics %}
+            <td>
+              <ul>
+                {% for technique in tactic.techniques %}
+                  <li>
+                    {% if technique.url %}
+                      <a href="{% url 'attack-detail' technique.id %}">{{ technique.name }}</a>
+                    {% else %}
+                      {{ technique.name }}
+                    {% endif %}
+                    {% if technique.attack_id %}
+                      <br><small>{{ technique.attack_id }}</small>
+                    {% endif %}
+                  </li>
+                {% empty %}
+                  <li>No active techniques</li>
+                {% endfor %}
+              </ul>
+            </td>
+          {% empty %}
+            <td>No matrix data available.</td>
+          {% endfor %}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

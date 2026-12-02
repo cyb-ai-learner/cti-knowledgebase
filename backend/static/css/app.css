@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #172033;
+  background: #f4f6fa;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #172033;
+}
+
+.site-header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.page-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+a {
+  color: #155eef;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+}
+
+.matrix-scroll table {
+  border-collapse: collapse;
+  min-width: max-content;
+}
+
+.matrix-scroll th,
+.matrix-scroll td {
+  min-width: 220px;
+  padding: 0.75rem;
+  border: 1px solid #c8cfda;
+  vertical-align: top;
+}
+
+.matrix-scroll th {
+  position: sticky;
+  top: 0;
+  background: #e7ebf2;
+}
+
+.matrix-scroll ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.matrix-scroll li {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .page-container {
+    padding: 1rem;
+  }
+}

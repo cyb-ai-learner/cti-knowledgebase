@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CTI Knowledge Base{% endblock %}
+
+{% block content %}
+  <h1>CTI Knowledge Base</h1>
+
+  <h2>Imported data</h2>
+  <p>Enterprise ATT&CK STIX objects: {{ attack_count }}</p>
+  <p>CAPEC STIX objects: {{ capec_count }}</p>
+  <p>Glossary terms: {{ glossary_count }}</p>
+
+  <p><a href="{% url 'attack-list' %}">Browse Enterprise ATT&CK patterns</a></p>
+{% endblock %}
